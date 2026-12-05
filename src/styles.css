@@ -1,0 +1,811 @@
+/* ==================================================================
+   MADRASATUS SAHABA — STYLES
+   ------------------------------------------------------------------
+   Table of contents
+     1. Design tokens (:root)
+     2. Reset & base
+     3. Layout primitives
+     4. Typography
+     5. Buttons
+     6. Forms & inputs
+     7. Notices, cards, empty states
+     8. Brand mark
+     9. Login screen
+    10. App shell (topbar + page)
+    11. Student list
+    12. Modal (enroll / edit)
+    13. Certificate (admission letter)
+    14. Responsive adjustments
+    15. Print
+   ================================================================== */
+
+
+/* ==================================================================
+   1. DESIGN TOKENS
+   ================================================================== */
+:root {
+  /* surfaces */
+  --bg: #FAF9F6;
+  --surface: #FFFFFF;
+  --muted: #F3F0E9;
+  --line: #E9E4D9;
+  --line-strong: #D6CFBE;
+
+  /* ink */
+  --ink: #171C18;
+  --ink-2: #4B534C;
+  --ink-3: #7B827C;
+
+  /* brand */
+  --primary: #1E4830;
+  --primary-deep: #153522;
+  --primary-soft: #EAF0EB;
+  --primary-ring: rgba(30, 72, 48, .18);
+  --gold: #B4863A;
+
+  /* state */
+  --danger: #AC3B31;
+  --danger-soft: #FBE9E6;
+
+  /* type */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+
+  /* radii */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-xl: 20px;
+
+  /* shadow */
+  --shadow-sm: 0 1px 3px rgba(20, 30, 22, .05);
+  --shadow-md: 0 8px 24px rgba(20, 30, 22, .06);
+  --shadow-lg: 0 24px 60px rgba(20, 30, 22, .2);
+}
+
+
+/* ==================================================================
+   2. RESET & BASE
+   ================================================================== */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+input, button, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+
+.boot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  color: var(--ink-3);
+  font-size: 14px;
+}
+
+
+/* ==================================================================
+   3. LAYOUT PRIMITIVES
+   ================================================================== */
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.page-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+
+/* ==================================================================
+   4. TYPOGRAPHY
+   ================================================================== */
+.page-title {
+  font-family: var(--font-serif);
+  font-size: 27px;
+  font-weight: 500;
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
+
+.page-subtitle {
+  font-size: 12.5px;
+  color: var(--ink-3);
+  margin-top: 2px;
+}
+
+.modal-title {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+
+/* ==================================================================
+   5. BUTTONS
+   ================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 15px;
+  border-radius: var(--r-md);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1;
+  border: 1px solid transparent;
+  transition: background .15s, border-color .15s, color .15s;
+  white-space: nowrap;
+}
+
+.btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-deep);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: var(--muted);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink-2);
+}
+.btn-ghost:hover:not(:disabled) {
+  background: var(--muted);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: #fff;
+}
+.btn-danger:hover:not(:disabled) {
+  background: #95322A;
+}
+
+.btn-sm {
+  padding: 6px 11px;
+  font-size: 12.5px;
+  border-radius: var(--r-sm);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+
+/* ==================================================================
+   6. FORMS & INPUTS
+   ================================================================== */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.field label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  font-size: 14px;
+  color: var(--ink);
+  transition: border-color .15s, box-shadow .15s;
+}
+
+.input:hover {
+  border-color: var(--ink-3);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-ring);
+}
+
+/* Segmented control (gender) */
+.segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  background: var(--primary-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+}
+
+.segment {
+  padding: 8px 10px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-3);
+  border-radius: var(--r-sm);
+  transition: background .15s, color .15s, box-shadow .15s;
+}
+
+.segment:hover {
+  color: var(--primary);
+}
+
+.segment.is-active {
+  background: var(--surface);
+  color: var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+
+
+/* ==================================================================
+   7. NOTICES, CARDS, EMPTY STATES
+   ================================================================== */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+}
+
+.notice {
+  padding: 10px 14px;
+  background: #FAF0DB;
+  border: 1px solid #E8D4A8;
+  border-radius: var(--r-md);
+  font-size: 12.5px;
+  color: #6B4410;
+}
+
+.empty {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--ink-3);
+  font-size: 13.5px;
+}
+
+.empty-title {
+  font-weight: 600;
+  color: var(--ink-2);
+  margin-bottom: 4px;
+  font-size: 14px;
+}
+
+.empty-text {
+  font-size: 12.5px;
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+
+/* ==================================================================
+   8. BRAND MARK
+   ================================================================== */
+.brand-mark {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 22px;
+  box-shadow: inset 0 0 0 3px rgba(180, 134, 58, .25);
+  flex-shrink: 0;
+  margin: 0 auto 16px;
+}
+
+.brand-mark.sm {
+  width: 40px;
+  height: 40px;
+  font-size: 16px;
+  margin: 0;
+}
+
+.brand-mark.is-hidden {
+  visibility: hidden;
+}
+
+
+/* ==================================================================
+   9. LOGIN SCREEN
+   ================================================================== */
+.login-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background:
+    radial-gradient(120% 60% at 50% -10%, var(--primary-soft), transparent 70%),
+    var(--bg);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 28px 26px 26px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+
+.login-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--primary-soft));
+}
+
+.login-title {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: -.01em;
+}
+
+.login-subtitle {
+  font-size: 13px;
+  color: var(--ink-3);
+  text-align: center;
+  margin: 6px 0 20px;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+
+/* ==================================================================
+   10. APP SHELL (topbar + page)
+   ================================================================== */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.brand-title {
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brand-subtitle {
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+
+
+/* ==================================================================
+   11. STUDENT LIST
+   ================================================================== */
+.list {
+  overflow: hidden;
+}
+
+.student-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+
+.student-row:last-child {
+  border-bottom: none;
+}
+
+.student-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.student-name {
+  font-weight: 600;
+  font-size: 14.5px;
+  color: var(--ink);
+}
+
+.student-meta {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-3);
+  margin-top: 2px;
+  letter-spacing: .01em;
+}
+
+.student-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+
+/* ==================================================================
+   12. MODAL (enroll / edit)
+   ================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 30, 22, .4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 50;
+}
+
+.modal {
+  width: 100%;
+  max-width: 420px;
+  background: var(--surface);
+  border-radius: var(--r-lg);
+  padding: 22px;
+  box-shadow: var(--shadow-lg);
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+
+/* ==================================================================
+   13. CERTIFICATE (admission letter)
+   ================================================================== */
+.cert-toolbar {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  z-index: 10;
+}
+
+.cert-page {
+  width: 281mm;
+  height: 194mm;
+  margin: 72px auto 30px;
+  background: #FFFDF7;
+  border: 1.2mm double var(--gold);
+  padding: 5mm 8mm;
+  display: flex;
+  flex-direction: column;
+  gap: 4mm;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: var(--ink);
+}
+
+/* header */
+.cert-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6mm;
+  border-bottom: .5mm solid var(--primary);
+  padding-bottom: 2.5mm;
+}
+
+.cert-header-text {
+  text-align: center;
+}
+
+.cert-school {
+  font-size: 20pt;
+  font-weight: bold;
+  color: var(--primary-deep);
+  line-height: 1.15;
+}
+
+.cert-document {
+  font-size: 14pt;
+  color: var(--gold);
+  letter-spacing: 4pt;
+  text-transform: uppercase;
+  margin-top: 1.2mm;
+  font-weight: bold;
+}
+
+/* two-column body */
+.cert-body {
+  display: grid;
+  grid-template-columns: 78mm 1fr;
+  gap: 8mm;
+  flex: 1;
+  min-height: 0;
+}
+
+/* left record panel */
+.cert-record {
+  background: var(--primary-soft);
+  border: .3mm solid #C9D6C9;
+  border-top: 1.2mm solid var(--primary);
+  padding: 4mm 5mm;
+  display: flex;
+  flex-direction: column;
+  gap: 2.6mm;
+}
+
+.cert-record h2 {
+  font-size: 9pt;
+  letter-spacing: 2pt;
+  text-transform: uppercase;
+  color: var(--primary-deep);
+  border-bottom: .3mm solid var(--gold);
+  padding-bottom: 1.5mm;
+  font-family: Arial, sans-serif;
+}
+
+.record-field span {
+  display: block;
+  font-family: Arial, sans-serif;
+  font-size: 7pt;
+  text-transform: uppercase;
+  letter-spacing: .8pt;
+  color: #5A6A5F;
+}
+
+.record-field b {
+  font-size: 11.5pt;
+}
+
+.record-field.record-name b {
+  font-size: 14pt;
+  color: var(--primary-deep);
+}
+
+/* right letter body */
+.cert-letter {
+  display: flex;
+  flex-direction: column;
+  gap: 3.6mm;
+  font-size: 11.5pt;
+  line-height: 1.55;
+}
+
+.cert-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10pt;
+  color: #444;
+}
+
+.cert-to {
+  font-weight: bold;
+}
+
+.cert-letter p {
+  text-align: justify;
+}
+
+.cert-letter strong {
+  color: var(--primary-deep);
+}
+
+/* signatures */
+.cert-signatures {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  padding: 0 14mm;
+  height: 17mm;
+}
+
+.signature {
+  width: 75mm;
+  text-align: center;
+  border-top: .35mm solid var(--ink);
+  padding-top: 1.2mm;
+  font-size: 10pt;
+  font-weight: bold;
+}
+
+.signature span {
+  display: block;
+  font-size: 7.5pt;
+  font-weight: normal;
+  color: #666;
+  font-family: Arial, sans-serif;
+}
+
+
+/* ==================================================================
+   14. RESPONSIVE ADJUSTMENTS
+   ================================================================== */
+@media (max-width: 720px) {
+  .page {
+    padding: 16px;
+  }
+
+  .topbar {
+    padding: 10px 16px;
+  }
+
+  .brand-title {
+    font-size: 13px;
+  }
+
+  .page-title {
+    font-size: 22px;
+  }
+
+  .page-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .page-head > button {
+    width: 100%;
+  }
+
+  .student-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  /* certificate: stack to a single column */
+  .cert-page {
+    width: 100%;
+    height: auto;
+    margin: 72px 8px 30px;
+    padding: 14px;
+  }
+
+  .cert-body {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .cert-school {
+    font-size: 14pt;
+  }
+
+  .cert-document {
+    font-size: 11pt;
+    letter-spacing: 2pt;
+  }
+
+  .cert-signatures {
+    flex-direction: column;
+    gap: 20px;
+    height: auto;
+    padding: 0;
+    margin-top: 24px;
+  }
+
+  .cert-signatures .signature {
+    width: 100%;
+  }
+
+  .cert-toolbar {
+    padding: 0 8px;
+  }
+}
+
+
+/* ==================================================================
+   15. PRINT
+   ================================================================== */
+@page {
+  size: A4 landscape;
+  margin: 8mm;
+}
+
+@media print {
+  body {
+    background: none;
+  }
+
+  .cert-toolbar,
+  .topbar {
+    display: none !important;
+  }
+
+  .cert-page {
+    margin: 0;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    width: 281mm;
+    height: 194mm;
+  }
+}
