@@ -20,7 +20,7 @@ import { readStudents } from './server.js';
 
 // ── Configuration ──────────────────────────────────────────────────
 const VERITAS_API_URL = 'https://veritas-backend-production-aa12.up.railway.app';
-const VERITAS_API_KEY = 'vt_live_PASTE_YOUR_KEY_HERE';
+const VERITAS_API_KEY = process.env.VERITAS_API_KEY || '';
 const VERITAS_FETCH_URL = 'https://madrasa-veritas.up.railway.app/veritas/fetch';
 const REQUEST_TIMEOUT_MS = 8000;
 // ───────────────────────────────────────────────────────────────────
