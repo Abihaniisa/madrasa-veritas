@@ -205,17 +205,20 @@ app.delete('/api/students/:id', auth, (req, res) => {
   res.json({ ok: true });
 });
 
-// ── Static frontend ────────────────────────────────────────────────
-const distDir = path.join(__dirname, 'dist');
-if (fs.existsSync(distDir)) {
-  app.use(express.static(distDir));
-  app.get('*', (_req, res) => res.sendFile(path.join(distDir, 'index.html')));
-}
+
 
 // ── Boot ───────────────────────────────────────────────────────────
-app.listen(Number(PORT), '0.0.0.0', () => {
+// ── Boot ───────────────────────────────────────────────────────────
+app.listen(Number(PORT), '0.0.0.0', async () => {
   console.log(`Institution server on port ${PORT}`);
-  loadIntegration().catch(() => {});
+  await loadIntegration();
+  
+  // ── Static frontend (MUST be after Veritas routes) ────────────────
+  const distDir = path.join(__dirname, 'dist');
+  if (fs.existsSync(distDir)) {
+    app.use(express.static(distDir));
+    app.get('*', (_req, res) => res.sendFile(path.join(distDir, 'index.html')));
+  }
 });
 
 /**
